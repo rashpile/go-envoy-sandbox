@@ -1,0 +1,13 @@
+services:
+  envoy:
+    container_name: envoy-sandbox
+    image: envoyproxy/envoy:contrib-v1.35.2
+    ports:
+      - "127.0.0.1:10000:8080"
+      - "127.0.0.1:19901:9901"
+    environment:
+      - LOG_LEVEL=TRACE
+    user: "1001"
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml
+      - ../dist/go-envoy-sandbox.so:/app/go-envoy-sandbox.so
